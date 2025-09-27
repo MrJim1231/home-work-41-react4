@@ -1,15 +1,12 @@
 import { use } from "react";
 
-// Створюємо проміс один раз (поза компонентом)
-const messagePromise: Promise<string> = new Promise((resolve) => {
-  setTimeout(() => {
-    resolve("✅ Це повідомлення отримане з Promise через 2 секунди");
-  }, 2000);
-});
+interface MessageComponentProps {
+  promise: Promise<string>;
+}
 
-const MessageComponent = () => {
+const MessageComponent = ({ promise }: MessageComponentProps) => {
   // Використання use() для роботи з Promise
-  const message: string = use(messagePromise);
+  const message: string = use(promise);
 
   return (
     <div
