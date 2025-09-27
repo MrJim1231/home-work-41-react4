@@ -33,12 +33,15 @@
 my-react-app/
 ├── src/
 │   ├── components/
-│   │   └── MessageComponent.jsx
-│   ├── App.jsx
-│   ├── main.jsx
+│   │   ├── MessageComponent.tsx
+│   │   └── ErrorBoundary.tsx
+│   ├── App.tsx
+│   ├── main.tsx
 │   └── index.css
 ├── public/
 ├── package.json
+├── tsconfig.json
 ├── README.md
 └── ...
+
 ```
