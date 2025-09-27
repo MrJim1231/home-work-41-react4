@@ -1,21 +1,21 @@
-import React, { Component, ReactNode } from "react";
+import { Component } from "react";
+import type { ReactNode } from "react";
 
-interface ErrorBoundaryProps {
+type Props = {
   children: ReactNode;
-}
+};
 
-interface ErrorBoundaryState {
+type State = {
   hasError: boolean;
   error?: Error;
-}
+};
 
-class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
-  constructor(props: ErrorBoundaryProps) {
-    super(props);
-    this.state = { hasError: false };
-  }
+class ErrorBoundary extends Component<Props, State> {
+  state: State = {
+    hasError: false,
+  };
 
-  static getDerivedStateFromError(error: Error) {
+  static getDerivedStateFromError(error: Error): State {
     return { hasError: true, error };
   }
 

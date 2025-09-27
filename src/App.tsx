@@ -1,17 +1,19 @@
-import { Suspense } from "react";
+import React, { Suspense } from "react";
 import MessageComponent from "./components/MessageComponent";
 import ErrorBoundary from "./components/ErrorBoundary";
 
 // Створюємо проміс (імітація асинхронного запиту)
-const messagePromise = new Promise<string>((resolve, reject) => {
+const messagePromise: Promise<string> = new Promise((resolve, reject) => {
   setTimeout(() => {
-    // resolve("✅ Повідомлення отримано"); // успішний варіант
-    resolve("✅ Це повідомлення отримане з Promise через 2 секунди");
-    // reject(new Error("Не вдалося завантажити повідомлення")); // для тесту помилки
+    if (Math.random() > 0.5) {
+      resolve("✅ Це повідомлення отримане з Promise через 2 секунди");
+    } else {
+      reject(new Error("❌ Не вдалося завантажити повідомлення"));
+    }
   }, 2000);
 });
 
-const App = () => {
+const App: React.FC = () => {
   return (
     <div style={{ padding: "20px" }}>
       <ErrorBoundary>

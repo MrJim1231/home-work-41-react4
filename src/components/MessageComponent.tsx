@@ -4,7 +4,7 @@ interface MessageComponentProps {
   promise: Promise<string>;
 }
 
-const MessageComponent = ({ promise }: MessageComponentProps) => {
+const MessageComponent: React.FC<MessageComponentProps> = ({ promise }) => {
   // Використання use() для роботи з Promise
   const message: string = use(promise);
 
